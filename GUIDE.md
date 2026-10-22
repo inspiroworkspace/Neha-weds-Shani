@@ -44,17 +44,21 @@ Also update the "Open in Google Maps" link: search `maps/search/?api=1&amp;query
 Tip: in Google Maps, search your venue → Share → *Embed a map* shows the exact name to use.
 
 ## 5. Photos, video, music (same-name replacement)
-| File in `assets/` | What it is |
+| File in `assets/` (unless noted) | What it is |
 |---|---|
 | `first seal.webp` | Opening cover (envelope) |
-| `Intro Final.mp4` | Intro video – plays fully, has sound, can't be skipped |
+| `Updated-Intros.mp4` | Original updated intro, shown fully without cropping; cannot be skipped |
 | `bg-music.mp3` | Background music (loops) |
-| `om ganehya namah.webp` | Ganesh artwork in the invitation card |
+| `om ganhesya namah.webp` | Updated mantra artwork in the repository root; gentle zoom animation |
 | `neha shani.webp` | Closing couple photo |
 | `guest.webp` | Wax-seal button that opens the family gallery |
 | `Aryan`, `Musu`, `Sanjana`, `Papa`, `Ladki Wale ki Taraf se`, `Ladki Wale Phir se`, `Mother` (`.webp`) | Family gallery |
 
 **Keep photos light (fast loading):** resize to about **1400 px on the long side** and compress to **under 150 KB** before uploading – free tool: https://squoosh.app (choose WebP, quality ~75). Phone photos straight from the camera are 5–10 MB and will make the page slow.
+
+**Cover / intro fitting:** the whole portrait image and video remain visible on phone, tablet, and laptop, with warm cream margins rather than cropped edges. `object-fit:contain` in `#cover img` and `#vid` controls this.
+
+**Fireworks:** the bottom-left arrow matches the music button. It starts a 14-second silent celebration; tap again to stop it. The closing portrait triggers continuous fireworks while visible. Search `var FW=` to edit the shared engine; `palettes` sets colours and `kinds` sets burst shapes. Spark counts and canvas resolution are capped on phones, and animation pauses in a hidden tab. Reduced-motion mode disables the automatic show and uses a stationary sparkle for the button.
 
 **Video tips:** vertical 9:16, ideally under 10 MB. Compress free at https://www.freeconvert.com/video-compressor (H.264 MP4).
 
@@ -90,3 +94,4 @@ GitHub → **Commits** → click the last good commit → **Browse files**, or o
 
 ## 10. Testing locally (optional)
 Open a terminal in the folder and run `python -m http.server 8000`, then visit http://localhost:8000
+

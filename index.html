@@ -48,8 +48,9 @@ img{display:block;max-width:100%}
 #site{position:relative;overflow-x:clip}
 
 /* ───────── Opening cover + intro video ───────── */
-#cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:opacity 1.2s ease}
-#cover img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+#cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:radial-gradient(ellipse at center,#fffaf0 15%,#f1dfc2 100%);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:opacity .9s ease}
+#cover img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;-webkit-user-drag:none}
+#cover:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
 #tap{position:absolute;left:50%;bottom:max(7vh,28px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;animation:tapIn 1.2s .8s both;pointer-events:none}
 #tap span{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(140,100,60,.85);white-space:nowrap;text-shadow:0 0 8px rgba(249,240,224,.9);animation:tapPulse 2.4s 1.6s ease-in-out infinite}
 #tap i{width:10px;height:10px;border-right:1.5px solid rgba(140,100,60,.75);border-top:1.5px solid rgba(140,100,60,.75);transform:rotate(-45deg);animation:chev 2.4s 1.9s ease-in-out infinite}
@@ -57,17 +58,30 @@ img{display:block;max-width:100%}
 @keyframes tapPulse{0%,100%{opacity:.5;letter-spacing:.26em}50%{opacity:1;letter-spacing:.3em}}
 @keyframes chev{0%,100%{transform:rotate(-45deg) translate(0,0);opacity:.6}50%{transform:rotate(-45deg) translate(2px,-2px);opacity:1}}
 
-#vwrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100000;background:var(--bg);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease}
+#vwrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100000;background:radial-gradient(ellipse at center,#fffaf0 15%,#f1dfc2 100%);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1);filter:blur(0);transition:opacity .8s ease}
 #vwrap.in{opacity:1;visibility:visible;pointer-events:all}
-#vwrap.out{opacity:0;transition:opacity 1.4s ease;pointer-events:none}
-#vid{width:100%;height:100%;object-fit:cover;display:block;background:var(--bg);pointer-events:none}
-/* phones & tablets: fill the whole screen. laptops: show the complete video */
-@media (max-width:1024px){#cover img,#vid{object-fit:cover}}
+#vwrap.out{opacity:0;visibility:visible;transform:scale(1.025);filter:blur(3px);transition:opacity 1.4s ease,transform 1.4s ease,filter 1.4s ease;pointer-events:none}
+#vid{width:100%;height:100%;object-fit:contain;object-position:center;display:block;pointer-events:none}
 
 #audioBtn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:#5a0f1b;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2147483000;box-shadow:0 4px 10px rgba(0,0,0,.18);border:0;visibility:hidden;opacity:0;transition:opacity .4s ease;-webkit-tap-highlight-color:transparent}
 #audioBtn.show{visibility:visible;opacity:1}
 #audioBtn svg{width:28px;height:28px;fill:#fff}
 @media (max-width:600px){#audioBtn{width:52px;height:52px;right:14px}#audioBtn svg{width:24px;height:24px}}
+
+/* Matching celebration control, kept above its silent, click-through show. */
+#fireworksBtn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:60px;height:60px;border:0;border-radius:50%;background:#5a0f1b;color:#fff;display:flex;align-items:center;justify-content:center;z-index:2147483000;cursor:pointer;visibility:hidden;opacity:0;box-shadow:0 4px 10px rgba(0,0,0,.18);transition:opacity .4s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+#fireworksBtn.show{visibility:visible;opacity:1}
+#fireworksBtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#fireworksBtn::before{content:"";position:absolute;inset:-5px;border:1px solid rgba(180,140,61,.55);border-radius:50%;pointer-events:none}
+#fireworksBtn.is-playing{background:#7a2034;box-shadow:0 0 0 5px rgba(180,140,61,.16),0 4px 18px rgba(90,15,27,.3)}
+#fireworksBtn .fw-hint{position:absolute;bottom:calc(100% + 15px);left:0;white-space:nowrap;padding:7px 11px;border-radius:18px;background:#5a0f1b;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.1em;color:#fff6df;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .3s ease,transform .3s ease}
+#fireworksBtn.hint .fw-hint,#fireworksBtn:hover .fw-hint,#fireworksBtn:focus-visible .fw-hint{opacity:1;transform:none}
+#audioBtn:focus-visible,#fireworksBtn:focus-visible{outline:3px solid #d8b66b;outline-offset:5px}
+.fw-canvas,.fw-dim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.fw-canvas{z-index:2147482900}
+.fw-dim{z-index:2147482899;opacity:0;background:radial-gradient(ellipse at 50% 45%,rgba(49,10,24,.03),rgba(49,10,24,.28));transition:opacity .7s ease}
+.fw-dim.showtime{background:radial-gradient(ellipse at 50% 48%,rgba(39,8,24,.12),rgba(39,8,24,.54))}
+@media (max-width:600px){#fireworksBtn{left:14px;width:52px;height:52px}#fireworksBtn svg{width:24px;height:24px}}
 
 /* ───────── Falling petals ───────── */
 #petals{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:50}
@@ -117,7 +131,7 @@ body.go .hero-fl.r{animation-delay:.6s,3.4s}
 /* ───────── Invitation card ───────── */
 #invite{position:relative;z-index:1;padding:0 0 0}
 #invite .paper{--paper:url("assets/075550d04c73bc.webp");padding:clamp(100px,19vw,120px) 8% clamp(70px,12vw,90px);text-align:center;margin-top:0}
-#invite .ganesh{width:clamp(220px,64%,340px);margin:0 auto 20px;animation:ganeshBreathe 5.5s ease-in-out infinite}
+#invite .ganesh{width:clamp(260px,94%,440px);height:auto;margin:0 auto 20px;animation:ganeshBreathe 5.5s ease-in-out infinite}
 #invite .blessing{font-size:clamp(32px,6.6vw,46px);line-height:1.18}
 #invite .dear{margin-top:clamp(18px,3vw,26px);font-size:clamp(19px,3.6vw,25px);line-height:1.22;color:var(--brown);font-weight:100}
 #invite .dear b{font-weight:100;display:block}
@@ -305,7 +319,6 @@ body.go .hero-fl.r{animation-delay:.6s,3.4s}
 .photo{opacity:0;transform:perspective(1000px) translateY(42px) rotateY(-7deg) scale(.94);filter:blur(3px) saturate(.7);transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.75,.2,1),filter 1.4s ease;transform-origin:center bottom}
 .photo.photo-revealed{opacity:1;transform:perspective(1000px) translateY(0) rotateY(0) scale(1);filter:none}
 #closing-firework-trigger{height:2px;width:100%;pointer-events:none}
-.closing-fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -324,13 +337,17 @@ body.go .hero-fl.r{animation-delay:.6s,3.4s}
   <img src="/assets/first%20seal.webp?v=f90560c9927a" alt="Shani &amp; Neha — tap to open the invitation" draggable="false" fetchpriority="high">
   <div id="tap"><i></i><span>Tap to open</span></div>
 </div>
-<!-- Intro video (plays fully, cannot be skipped) -->
+<!-- Original updated intro video, shown fully without cropping; cannot be skipped -->
 <div id="vwrap" aria-hidden="true">
   <video id="vid" muted src="/assets/Updated-Intros.mp4?v=937943faacfa" playsinline webkit-playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
 </div>
 <button id="audioBtn" type="button" aria-label="Pause or play music">
   <svg id="icPause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
   <svg id="icPlay" viewBox="0 0 24 24" style="display:none"><polygon points="7,4 20,12 7,20"/></svg>
+</button>
+<button id="fireworksBtn" type="button" aria-label="Launch fireworks" aria-pressed="false" title="Launch fireworks">
+  <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23V9m-5 5 5-5 5 5M4 9l3 2M21 11l3-2M7 3l2 3M19 6l2-3M14 2v3"/><path d="m4 19 1-2 1 2 2 1-2 1-1 2-1-2-2-1Zm18-3 1-2 1 2 2 1-2 1-1 2-1-2-2-1Z"/></svg>
+  <span class="fw-hint" aria-hidden="true">Tap to celebrate</span>
 </button>
 
 <div id="petals" aria-hidden="true"></div>
@@ -356,7 +373,7 @@ body.go .hero-fl.r{animation-delay:.6s,3.4s}
   <!-- INVITATION -->
   <section id="invite">
     <div class="paper rv">
-      <img class="ganesh" src="/assets/om%20ganehya%20namah.webp?v=f7d230a9fb43" alt="Om Ganeshaya Namah" loading="eager" decoding="async">
+      <img class="ganesh" src="/om%20ganhesya%20namah.webp?v=c73d6eaea04e" alt="Om Ganeshaya Namah" width="2172" height="724" loading="eager" decoding="async">
       <div class="script blessing">Two Souls<br>One destiny<br>A lifetime of love and blessings</div>
       <div class="dear"><b>Dear Friends and Family</b><p>Join us for an evening of love, laughter, blessings, and unforgettable memories as we begin our forever.</p></div>
     </div>
@@ -511,7 +528,7 @@ bgm.addEventListener('loadedmetadata',updateMusicTitle);
 
 function prime(){ /* silently unlock audio on first touch (Safari / Samsung) */
   if(primed)return;primed=true;
-  try{var p=bgm.play();if(p&&p.then)p.then(function(){bgm.pause();bgm.currentTime=0}).catch(function(){})}catch(e){}
+  try{var p=bgm.play();if(p&&p.then)p.then(function(){if(!started){bgm.pause();bgm.currentTime=0}}).catch(function(){})}catch(e){}
 }
 function setIcons(){var on=!bgm.paused;icP.style.display=on?'block':'none';icPl.style.display=on?'none':'block'}
 function startMusic(){
@@ -526,13 +543,16 @@ function release(){ /* reveal the website */
   var swan=$('#swanBg');swan.muted=true;swan.src=swan.dataset.src;
   var sp=swan.play();if(sp&&sp.catch)sp.catch(function(){});
   abtn.classList.add('show');
+  var fireworksButton=$('#fireworksBtn');fireworksButton.classList.add('show','hint');
+  setTimeout(function(){fireworksButton.classList.remove('hint')},6500);
   var t0=bgm.volume,k=0,fade=setInterval(function(){k++;bgm.volume=Math.min(1,t0+(1-t0)*k/20);if(k>=20)clearInterval(fade)},100);
-  setTimeout(function(){vwrap.style.display='none'},1500);
+  setTimeout(function(){vwrap.style.display='none';vid.pause()},reduce?0:1500);
   setTimeout(revealNow,300);
 }
 function begin(){
   if(started)return;started=true;
   cover.style.opacity='0';cover.style.pointerEvents='none';
+  cover.setAttribute('tabindex','-1');cover.setAttribute('aria-hidden','true');
   setTimeout(function(){cover.style.display='none'},1300);
   vwrap.classList.add('in');
   startMusic();
@@ -562,7 +582,6 @@ cover.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.
 vid.addEventListener('loadedmetadata',function(){vid.playbackRate=1.25});
 vid.addEventListener('error',release);
 vid.addEventListener('ended',release);
-vid.addEventListener('timeupdate',function(){if(vid.duration&&vid.currentTime>=vid.duration-0.8)release()});
 vid.addEventListener('playing',function(){clearTimeout(guard)});
 vid.addEventListener('contextmenu',function(e){e.preventDefault()});
 vwrap.addEventListener('click',function(e){e.stopPropagation()});
@@ -873,75 +892,239 @@ if('IntersectionObserver' in window&&!reduce){
 })();
 
 
-/* Closing portrait reveal and automatic, silent gold-and-rose rockets. */
-(function(){
-  var photo=$('#closing .photo'),marker=$('#closing-firework-trigger');
-  if(!photo||!marker)return;
-  if(reduce||!('IntersectionObserver' in window))photo.classList.add('photo-revealed');
-  else{
-    var reveal=new IntersectionObserver(function(entries){
-      if(entries[0].isIntersecting){photo.classList.add('photo-revealed');reveal.disconnect()}
-    },{threshold:.16});
-    reveal.observe(photo);
+/* One bounded canvas powers the celebration button and the continuous closing show. */
+var FW=(function(){
+  var canvas=null,ctx=null,dim=null,W=0,H=0,dpr=1,scale=1,quality=1,cap=1200;
+  var sparks=[],rockets=[],emitters=[],plan=[],planIndex=0,sprites={};
+  var raf=0,previous=0,clock=0,showStart=0,showEnd=0,showing=false,ambient=false;
+  var nextAmbient=0,nextCascade=0,nextFountain=0,removeTimer=0;
+  var button=$('#fireworksBtn');
+  var palettes=[['#f4c96b','#a73055','#ffe4a4'],['#edb255','#d95178','#fff1cc'],['#48a7a5','#dba343','#fce1a6'],['#a65ec2','#dc859e','#e9bc62']];
+  var kinds=['peony','flower','willow','ring','heart','chrysanthemum'];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function pick(list){return list[(Math.random()*list.length)|0]}
+  function clamp(value,low,high){return Math.max(low,Math.min(high,value))}
+  function resize(){
+    var oldW=W||innerWidth,oldH=H||innerHeight;
+    W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,W<700?1.25:1.5);
+    scale=clamp(Math.min(W,H)/750,.52,1.15);quality=W<700?.65:1;cap=W<700?760:1400;
+    if(canvas){
+      canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+      sparks.forEach(function(p){p.x*=W/oldW;p.y*=H/oldH;p.px=p.x;p.py=p.y});
+      rockets.forEach(function(r){r.sx*=W/oldW;r.tx*=W/oldW;r.sy*=H/oldH;r.ty*=H/oldH;r.trail=[]});
+    }
   }
-  if(reduce||!('IntersectionObserver' in window))return;
-  var running=false,visible=false,stopShow=null;
-  function fireworks(){
-    if(running||!visible||document.hidden)return;
-    running=true;
-    var canvas=document.createElement('canvas');canvas.className='closing-fireworks';canvas.setAttribute('aria-hidden','true');document.body.appendChild(canvas);
-    var ctx=canvas.getContext('2d');if(!ctx){canvas.remove();running=false;return}
-    var W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);
-    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.scale(dpr,dpr);
-    var colours=['#d8b66b','#b48c3d','#edc3b1','#a75569','#f5dfaa','#8f3652'];
-    var rockets=[],sparks=[],sent=0,start=performance.now(),previous=start,nextLaunch=0,raf=0;
-    function launch(side){
-      var r=photo.getBoundingClientRect(),base=side?r.right-18:r.left+18;
-      base=Math.max(24,Math.min(W-24,base));
-      var target=Math.max(26,Math.min(W-26,base+(side?-1:1)*(35+Math.random()*70)));
-      var sy=Math.min(H-10,Math.max(H*.75,r.bottom-20));
-      rockets.push({x:base,y:sy,sx:base,sy:sy,tx:target,ty:H*(.35+Math.random()*.22),age:0,duration:.7+Math.random()*.2,trail:[],colour:colours[sent%colours.length]});
+  function sprite(colour){
+    if(sprites[colour])return sprites[colour];
+    var c=document.createElement('canvas');c.width=c.height=32;
+    var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,colour);g.addColorStop(.17,colour);g.addColorStop(1,'transparent');
+    x.fillStyle=g;x.fillRect(0,0,32,32);sprites[colour]=c;return c;
+  }
+  function ensure(){
+    clearTimeout(removeTimer);removeTimer=0;
+    if(!canvas){
+      var c=document.createElement('canvas'),x=c.getContext&&c.getContext('2d');if(!x)return false;
+      canvas=c;ctx=x;canvas.className='fw-canvas';canvas.setAttribute('aria-hidden','true');
+      dim=document.createElement('div');dim.className='fw-dim';dim.setAttribute('aria-hidden','true');
+      document.body.appendChild(dim);document.body.appendChild(canvas);resize();
+      palettes.forEach(function(p){p.forEach(sprite)});
     }
-    function burst(r){
-      var count=W<700?30:42;
-      for(var i=0;i<count;i++){
-        var a=Math.PI*2*i/count+Math.random()*.13,speed=55+Math.random()*130;
-        sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,age:0,life:1.2+Math.random()*.9,size:.9+Math.random()*1.5,colour:colours[(i+sent)%colours.length]});
+    dim.className='fw-dim'+(showing?' showtime':'');
+    dim.style.opacity=reduce?'0':'1';
+    return true;
+  }
+  function state(){
+    button.classList.toggle('is-playing',showing);button.setAttribute('aria-pressed',String(showing));
+    button.setAttribute('aria-label',showing?'Stop fireworks':'Launch fireworks');
+    button.title=showing?'Stop fireworks':'Launch fireworks';
+    if(dim)dim.className='fw-dim'+(showing?' showtime':'');
+  }
+  function particle(x,y,vx,vy,colour,life,size,gravity,drag,petal){
+    if(sparks.length>=cap)return;
+    sparks.push({x:x,y:y,px:x,py:y,vx:vx,vy:vy,colour:colour,life:life,age:0,size:size,
+      gravity:gravity,drag:drag,petal:petal||false,angle:rnd(0,Math.PI*2),spin:rnd(-2.4,2.4),phase:rnd(0,6.28)});
+  }
+  function burst(x,y,kind,palette){
+    var count=Math.round((kind==='chrysanthemum'?108:kind==='willow'?80:72)*quality);
+    var radius=Math.min(W*.29,H*.22,190)*rnd(.78,1.05),speed=radius*1.5;
+    for(var i=0;i<count;i++){
+      var a=i/count*Math.PI*2,r=rnd(.65,1),vx=Math.cos(a)*speed*r,vy=Math.sin(a)*speed*r;
+      var life=rnd(1.45,2.15),gravity=45*scale,drag=.982,colour=palette[i%palette.length];
+      if(kind==='ring'){vx=Math.cos(a)*speed;vy=Math.sin(a)*speed*.8;life=1.7}
+      else if(kind==='flower'){r=.55+.45*Math.pow(Math.cos(a*2.5),2);vx=Math.cos(a)*speed*r;vy=Math.sin(a)*speed*r;life=2.25}
+      else if(kind==='heart'){
+        vx=Math.pow(Math.sin(a),3)*speed;
+        vy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16*speed;
+        life=2.35;gravity=24*scale;drag=.987;
+      }else if(kind==='willow'){vy-=speed*.28;life=rnd(2.6,3.5);gravity=66*scale;drag=.97;colour=i%5?palette[0]:palette[2]}
+      else if(kind==='chrysanthemum'){life=rnd(2,2.9);drag=.971}
+      particle(x,y,vx,vy,colour,life,rnd(1.1,2.3)*scale,gravity,drag);
+    }
+    /* A small second core makes each shell open in layers. */
+    for(var j=0;j<Math.round(16*quality);j++){
+      var b=rnd(0,6.28),v=rnd(25,70)*scale;
+      particle(x,y,Math.cos(b)*v,Math.sin(b)*v,palette[2],rnd(.6,1.1),1.8*scale,35*scale,.96);
+    }
+  }
+  function launch(side,kind,palette){
+    if(rockets.length>=12)return;
+    var margin=Math.min(W*.32,175),tx=side?rnd(W*.53,W-margin):rnd(margin,W*.47);
+    rockets.push({sx:side?rnd(W*.75,W*.94):rnd(W*.06,W*.25),sy:H+8,
+      tx:tx,ty:rnd(H*.21,H*.43),age:0,life:rnd(.9,1.3),kind:kind||pick(kinds),palette:palette||pick(palettes),trail:[]});
+  }
+  function emitter(kind,side,duration,palette){
+    if(emitters.length<12)emitters.push({kind:kind,side:side,end:clock+duration,next:clock,palette:palette||palettes[0]});
+  }
+  function emit(e){
+    var side=e.side?1:0,sign=side?-1:1;
+    if(e.kind==='cascade'){
+      for(var i=0;i<Math.round(5*quality);i++){
+        particle(side?W-rnd(10,25):rnd(10,25),rnd(H*.04,H*.24),sign*rnd(10,70)*scale,rnd(30,100)*scale,
+          pick(e.palette),rnd(2,3.5),rnd(1,2.3)*scale,45*scale,.993);
       }
-      var cap=W<700?240:360;if(sparks.length>cap)sparks.splice(0,sparks.length-cap);
+      if(Math.random()<.65)particle(side?W-12:12,rnd(0,H*.16),sign*rnd(14,55)*scale,rnd(30,65)*scale,
+        pick(e.palette),rnd(3,4.3),rnd(3,5)*scale,26*scale,.998,true);
+    }else{
+      for(var j=0;j<Math.round(5*quality);j++){
+        particle(side?W-rnd(20,40):rnd(20,40),H-4,sign*rnd(15,100)*scale,-rnd(130,290)*scale,
+          pick(e.palette),rnd(.65,1.3),rnd(1,2)*scale,180*scale,.985);
+      }
     }
-    function finish(){cancelAnimationFrame(raf);canvas.remove();running=false;stopShow=null}
-    stopShow=finish;
-    function frame(t){
-      if(!visible||document.hidden||innerWidth!==W||innerHeight!==H){finish();return}
-      var elapsed=t-start,dt=Math.min((t-previous)/1000,.04);previous=t;
-      if(elapsed>=nextLaunch){launch(sent%2);sent++;nextLaunch=elapsed+260}
-      ctx.clearRect(0,0,W,H);
-      rockets=rockets.filter(function(r){
-        r.age+=dt;var p=Math.min(1,r.age/r.duration),e=1-Math.pow(1-p,1.65);
-        r.x=r.sx+(r.tx-r.sx)*e;r.y=r.sy+(r.ty-r.sy)*e;r.trail.push({x:r.x,y:r.y});if(r.trail.length>9)r.trail.shift();
-        ctx.strokeStyle=r.colour;ctx.lineWidth=1.8;ctx.globalAlpha=.9;ctx.beginPath();
-        r.trail.forEach(function(q,i){if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y)});ctx.stroke();
-        ctx.fillStyle='#e5c88a';ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,Math.PI*2);ctx.fill();
-        if(p>=1){burst(r);return false}return true;
-      });
-      sparks=sparks.filter(function(p){
-        p.age+=dt;if(p.age>=p.life)return false;
-        p.vx*=Math.pow(.985,dt*60);p.vy+=45*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-        ctx.globalAlpha=Math.pow(1-p.age/p.life,1.3);ctx.fillStyle=p.colour;
-        ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();return true;
-      });
-      ctx.globalAlpha=1;
-      raf=requestAnimationFrame(frame);
+  }
+  function reducedCelebration(){
+    showing=true;state();if(!ensure()){showing=false;state();return}
+    showStart=clock;showEnd=clock+1.8;plan=[];planIndex=0;
+    for(var i=0;i<18;i++){
+      var a=i/18*6.28;
+      particle(W*.5+Math.cos(a)*Math.min(W*.32,160),H*.4+Math.sin(a)*80,0,0,
+        palettes[0][i%3],1.5,2.5,0,1,true);
     }
+    wake();
+  }
+  function show(){
+    if(!released)return;
+    if(showing){
+      showing=false;plan=[];planIndex=0;rockets=[];emitters=[];state();
+      if(!ambient){sparks=[];finish()}return;
+    }
+    if(reduce){reducedCelebration();return}
+    showing=true;state();if(!ensure()){showing=false;state();return}
+    showStart=clock;showEnd=clock+14;planIndex=0;plan=[];
+    /* Rockets always rise from the bottom; both edges then become falling flower curtains. */
+    for(var t=0;t<10.4;t+=.68){
+      plan.push({at:t,side:0,kind:kinds[Math.floor(t/.68)%kinds.length]});
+      plan.push({at:t+.2,side:1,kind:kinds[(Math.floor(t/.68)+2)%kinds.length]});
+    }
+    for(var f=10.4;f<12.1;f+=.28)plan.push({at:f,side:Math.round(f*10)%2,kind:pick(['flower','willow','chrysanthemum'])});
+    plan.sort(function(a,b){return a.at-b.at});
+    emitter('cascade',0,12.5);emitter('cascade',1,12.5);
+    emitter('fountain',0,3.5);emitter('fountain',1,3.5);
+    wake();
+  }
+  function setAmbient(on){
+    ambient=!!on&&!reduce&&released;
+    if(ambient){
+      if(!ensure())return;
+      nextAmbient=clock;nextCascade=clock;nextFountain=clock;wake();
+    }else if(!showing){rockets=[];sparks=[];emitters=[];finish()}
+  }
+  function finish(){
+    if(showing||ambient)return;
+    if(raf)cancelAnimationFrame(raf);raf=0;previous=0;
+    if(!canvas)return;
+    ctx.clearRect(0,0,W,H);dim.style.opacity='0';
+    clearTimeout(removeTimer);
+    removeTimer=setTimeout(function(){
+      if(showing||ambient)return;
+      canvas.remove();dim.remove();canvas=ctx=dim=null;removeTimer=0;
+    },reduce?0:750);
+  }
+  function wake(){if(!raf&&!document.hidden){previous=0;raf=requestAnimationFrame(frame)}}
+  function frame(now){
+    raf=0;if(!ctx||document.hidden)return;
+    var dt=previous?Math.min((now-previous)/1000,.05):1/60;previous=now;clock+=dt;
+    if(showing){
+      while(planIndex<plan.length&&clock-showStart>=plan[planIndex].at){var event=plan[planIndex++];launch(event.side,event.kind)}
+      if(clock>=showEnd){showing=false;state();emitters=[]}
+    }else if(ambient){
+      if(clock>=nextAmbient){var p=pick(palettes);launch(0,pick(kinds),p);launch(1,pick(kinds),p);nextAmbient=clock+rnd(1.15,1.55)}
+      if(clock>=nextCascade){emitter('cascade',0,.5);emitter('cascade',1,.5);nextCascade=clock+.65}
+      if(clock>=nextFountain){emitter('fountain',0,.45);emitter('fountain',1,.45);nextFountain=clock+1.8}
+    }
+    var ei=0;
+    for(var e=0;e<emitters.length;e++){
+      var em=emitters[e];if(clock>=em.end)continue;
+      if(clock>=em.next){emit(em);em.next=clock+(em.kind==='cascade'?.1:.07)}
+      emitters[ei++]=em;
+    }
+    emitters.length=ei;
+    ctx.clearRect(0,0,W,H);ctx.lineCap='round';
+    var ri=0;
+    for(var r=0;r<rockets.length;r++){
+      var rocket=rockets[r];rocket.age+=dt;
+      var progress=Math.min(1,rocket.age/rocket.life),ease=1-Math.pow(1-progress,1.7);
+      var x=rocket.sx+(rocket.tx-rocket.sx)*ease,y=rocket.sy+(rocket.ty-rocket.sy)*ease;
+      rocket.trail.push({x:x,y:y});if(rocket.trail.length>14)rocket.trail.shift();
+      ctx.globalAlpha=.9;ctx.strokeStyle=rocket.palette[0];ctx.lineWidth=1.6*scale;ctx.beginPath();
+      for(var k=0;k<rocket.trail.length;k++){var q=rocket.trail[k];if(k)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y)}ctx.stroke();
+      ctx.drawImage(sprite(rocket.palette[2]),x-7*scale,y-7*scale,14*scale,14*scale);
+      if(progress>=1)burst(x,y,rocket.kind,rocket.palette);else rockets[ri++]=rocket;
+    }
+    rockets.length=ri;
+    var si=0,dragSteps=dt*60;
+    for(var s=0;s<sparks.length;s++){
+      var spark=sparks[s];spark.age+=dt;
+      if(spark.age>=spark.life||spark.y>H+30||spark.x< -35||spark.x>W+35)continue;
+      spark.px=spark.x;spark.py=spark.y;
+      var drag=Math.pow(spark.drag,dragSteps);spark.vx*=drag;spark.vy=spark.vy*drag+spark.gravity*dt;
+      spark.x+=spark.vx*dt;spark.y+=spark.vy*dt;
+      var alpha=Math.pow(1-spark.age/spark.life,.75);
+      ctx.globalAlpha=alpha;ctx.fillStyle=spark.colour;
+      if(spark.petal){
+        if(!reduce){spark.angle+=spark.spin*dt;spark.x+=Math.sin(clock*2+spark.phase)*12*scale*dt}
+        ctx.save();ctx.translate(spark.x,spark.y);ctx.rotate(spark.angle);
+        var sz=spark.size;ctx.beginPath();ctx.ellipse(0,0,sz,sz*.48,0,0,6.28);ctx.fill();
+        ctx.rotate(Math.PI/2);ctx.beginPath();ctx.ellipse(0,0,sz,sz*.48,0,0,6.28);ctx.fill();ctx.restore();
+      }else{
+        ctx.globalAlpha=alpha*.55;ctx.strokeStyle=spark.colour;ctx.lineWidth=spark.size*.8;
+        ctx.beginPath();ctx.moveTo(spark.px,spark.py);ctx.lineTo(spark.x,spark.y);ctx.stroke();
+        ctx.globalAlpha=alpha*.6;var glow=spark.size*5;
+        ctx.drawImage(sprite(spark.colour),spark.x-glow/2,spark.y-glow/2,glow,glow);
+        ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(spark.x,spark.y,spark.size,0,6.28);ctx.fill();
+      }
+      sparks[si++]=spark;
+    }
+    sparks.length=si;ctx.globalAlpha=1;
+    if(!showing&&!ambient&&!sparks.length&&!rockets.length){finish();return}
     raf=requestAnimationFrame(frame);
   }
-  new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;if(visible)fireworks();else if(stopShow)stopShow()},{threshold:.12}).observe(photo);
-  document.addEventListener('visibilitychange',function(){if(document.hidden){if(stopShow)stopShow()}else if(visible)fireworks()});
-  addEventListener('resize',function(){if(stopShow)stopShow();if(visible)setTimeout(fireworks,120)});
+  button.addEventListener('click',show);
+  addEventListener('resize',function(){if(canvas)resize()},{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;previous=0}
+    else if(canvas&&(showing||ambient||sparks.length||rockets.length))wake();
+  });
+  addEventListener('pagehide',function(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0});
+  addEventListener('pageshow',function(){if(canvas&&(showing||ambient))wake()});
+  return {setAmbient:setAmbient};
+})();
+
+/* Keep the portrait reveal and run the shared show for as long as the closing photo is visible. */
+(function(){
+  var photo=$('#closing .photo');if(!photo)return;
+  if(reduce||!('IntersectionObserver' in window)){photo.classList.add('photo-revealed');return}
+  var visible=false;
+  var observer=new IntersectionObserver(function(entries){
+    visible=entries[0].isIntersecting;
+    if(visible)photo.classList.add('photo-revealed');
+    FW.setAmbient(visible);
+  },{threshold:.12});
+  observer.observe(photo);
 })();
 
 })();
 </script>
 </body>
 </html>
+
