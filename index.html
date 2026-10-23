@@ -93,6 +93,33 @@ body.go #site{opacity:1;transition:opacity 2.2s cubic-bezier(.4,0,.2,1) .1s}
 @media (max-width:600px){#fwBtn{width:52px;height:52px;left:calc(14px + env(safe-area-inset-left))}#fwBtn svg{width:26px;height:26px}#fwHint{left:calc(14px + env(safe-area-inset-left));bottom:calc(80px + env(safe-area-inset-bottom));font-size:10px}}
 .fw-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:81;pointer-events:none}
 
+/* ───────── Three ceremonies: Haldi → Vivah → Vidai timeline ───────── */
+#ceremonies{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,10vw,96px) 20px clamp(34px,7vw,60px);text-align:center}
+#ceremonies::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 72% 26% at 50% 6%,rgba(214,165,70,.17),transparent 70%),radial-gradient(ellipse 80% 24% at 50% 50%,rgba(226,150,160,.15),transparent 72%),radial-gradient(ellipse 72% 24% at 50% 94%,rgba(214,165,70,.15),transparent 70%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+#ceremonies .cer-orn{width:clamp(70px,16vw,84px);margin:8px auto 0;opacity:.9}
+#ceremonies .cer-sub{max-width:21em;margin:12px auto 0;font-size:clamp(18px,3.9vw,23px);line-height:1.25;color:var(--brown)}
+.cer-list{position:relative;max-width:420px;margin:clamp(30px,6vw,44px) auto 0}
+.cer{position:relative}
+.cer-frame{position:relative;width:min(300px,78vw);aspect-ratio:4/5;margin:0 auto;border-radius:999px 999px 22px 22px;overflow:hidden;border:2px solid rgba(180,140,61,.55);outline:1px solid rgba(180,140,61,.35);outline-offset:7px;box-shadow:0 10px 24px rgba(108,81,63,.14);transition:box-shadow 1.2s ease,border-color 1.2s ease,outline-color 1.2s ease;background:#eadcc0}
+.cer-haldi .cer-frame{background:linear-gradient(160deg,#f8e3a0,#e7b94c)}
+.cer-vivah .cer-frame{background:linear-gradient(160deg,#f1c0c4,#c2566b)}
+.cer-vidai .cer-frame{background:linear-gradient(160deg,#efe0c2,#c9a46a)}
+.cer-frame img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.cer.lit .cer-frame{border-color:rgba(214,165,70,.95);outline-color:rgba(214,165,70,.6);box-shadow:0 0 0 5px rgba(214,165,70,.12),0 14px 34px rgba(166,125,43,.3)}
+.cer.lit .cer-frame img{transform:scale(1)}
+.cer-t{margin-top:clamp(22px,4vw,28px);font-size:clamp(34px,7.4vw,44px)}
+.cer-d{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--body);font-weight:600;font-size:clamp(19px,4.2vw,24px);letter-spacing:.05em;color:var(--brown2);transition:color 1s ease}
+.cer-d::before,.cer-d::after{content:"";width:7px;height:7px;background:#b48c3d;transform:rotate(45deg);opacity:.8}
+.cer.lit .cer-d{color:var(--gold)}
+.cn{display:block;width:84px;height:132px;margin:8px auto 4px;overflow:visible}
+.cn-track{fill:none;stroke:rgba(166,125,43,.3);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.cn-draw{fill:none;stroke:#b48c3d;stroke-width:2.6;stroke-linecap:round}
+.cn-joint{fill:#b48c3d}
+.cn-dot{fill:#e2b552;filter:drop-shadow(0 0 5px rgba(214,165,70,.95));opacity:0;transition:opacity .4s ease}
+.cn-dot.on{opacity:1}
+.cer-petal{position:absolute;z-index:-1;pointer-events:none;opacity:.7;animation:drift 7s ease-in-out infinite alternate}
+@media (max-width:600px){.cer-petal.far{display:none}}
+
 /* ───────── Falling petals ───────── */
 #petals{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:50}
 .petal{position:absolute;top:-60px;will-change:transform;animation:fall linear infinite}
@@ -414,6 +441,37 @@ body.go .hero-fl.r{animation-delay:.6s,3.4s}
       <div class="time-block" id="tb-mins"><div class="number-wrap"><div class="number" id="minutes">00</div></div><div class="label">Minutes</div></div>
       <div class="separator sep3">:</div>
       <div class="time-block" id="tb-secs"><div class="number-wrap"><div class="number" id="seconds">00</div></div><div class="label">Seconds</div></div>
+    </div>
+  </section>
+
+  <!-- THREE CEREMONIES TIMELINE (Haldi, Vivah, Vidai) -->
+  <section id="ceremonies" aria-labelledby="cerTitle">
+    <img class="cer-petal far" style="left:5%;top:9%;width:30px" src="assets/1dd766ceb4167d.png" alt="" aria-hidden="true">
+    <img class="cer-petal" style="right:6%;top:22%;width:26px;animation-delay:-2s" src="assets/4ffd7a196bd4c8.png" alt="" aria-hidden="true">
+    <img class="cer-petal far" style="left:7%;top:44%;width:28px;animation-delay:-4s" src="assets/23c733fcbffc46.png" alt="" aria-hidden="true">
+    <img class="cer-petal" style="right:5%;top:63%;width:30px;animation-delay:-1s" src="assets/51cba1ab62aaf3.png" alt="" aria-hidden="true">
+    <img class="cer-petal far" style="left:6%;top:82%;width:26px;animation-delay:-3s" src="assets/6bf540d0fbe48d.png" alt="" aria-hidden="true">
+    <h2 class="script h2 rv" id="cerTitle">Our Celebrations</h2>
+    <img class="cer-orn rv" src="assets/4956350a9355d5.png" alt="" aria-hidden="true">
+    <p class="cer-sub rv">Three days of love, rituals and blessings</p>
+    <div class="cer-list">
+      <article class="cer cer-haldi rv">
+        <div class="cer-frame"><img src="assets/Subh-Haldi.webp" alt="Subh Haldi" width="800" height="1000" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+        <h3 class="script cer-t">Subh Haldi</h3>
+        <time class="cer-d" datetime="2027-05-08">8 May 2027</time>
+      </article>
+      <svg class="cn" viewBox="0 0 84 132" aria-hidden="true"><path class="cn-track" d="M42 4C80 28 4 46 42 66S80 106 42 128"/><path class="cn-draw" d="M42 4C80 28 4 46 42 66S80 106 42 128"/><circle class="cn-joint" cx="42" cy="4" r="3.4"/><circle class="cn-joint" cx="42" cy="128" r="3.4"/><circle class="cn-dot" r="5" cx="42" cy="4"/></svg>
+      <article class="cer cer-vivah rv">
+        <div class="cer-frame"><img src="assets/Subh-Vivah.webp" alt="Subh Vivah" width="800" height="1000" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+        <h3 class="script cer-t">Subh Vivah</h3>
+        <time class="cer-d" datetime="2027-05-09">9 May 2027</time>
+      </article>
+      <svg class="cn" viewBox="0 0 84 132" aria-hidden="true"><path class="cn-track" d="M42 4C80 28 4 46 42 66S80 106 42 128"/><path class="cn-draw" d="M42 4C80 28 4 46 42 66S80 106 42 128"/><circle class="cn-joint" cx="42" cy="4" r="3.4"/><circle class="cn-joint" cx="42" cy="128" r="3.4"/><circle class="cn-dot" r="5" cx="42" cy="4"/></svg>
+      <article class="cer cer-vidai rv">
+        <div class="cer-frame"><img src="assets/Subh-Vidai.webp" alt="Subh Vidai" width="800" height="1000" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+        <h3 class="script cer-t">Subh Vidai</h3>
+        <time class="cer-d" datetime="2027-05-10">10 May 2027</time>
+      </article>
     </div>
   </section>
 
@@ -790,6 +848,32 @@ if('IntersectionObserver' in window&&!reduce){
   function init(){measure();place()}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){measure();req()});
   addEventListener('load',init);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);init();
+})();
+
+/* ═════════ Ceremonies timeline: the vine draws itself from Haldi to Vivah to Vidai as you scroll ═════════ */
+(function(){
+  var sec=$('#ceremonies');if(!sec)return;
+  var cards=$$('.cer',sec),links=$$('.cn',sec).map(function(c){
+    var d=$('.cn-draw',c),len=d.getTotalLength();d.style.strokeDasharray=len;d.style.strokeDashoffset=reduce?0:len;
+    return {c:c,d:d,len:len,dot:$('.cn-dot',c),p:0};
+  }),raf=0;
+  function update(){
+    raf=0;var vh=innerHeight;
+    links.forEach(function(l){
+      var r=l.c.getBoundingClientRect(),p=reduce?1:(vh*.8-r.top)/(r.height+vh*.16);
+      p=Math.max(0,Math.min(1,p));l.p=p;
+      l.d.style.strokeDashoffset=l.len*(1-p);
+      if(p>0&&p<1&&!reduce){var pt=l.d.getPointAtLength(l.len*p);l.dot.setAttribute('cx',pt.x);l.dot.setAttribute('cy',pt.y);l.dot.classList.add('on')}
+      else l.dot.classList.remove('on');
+    });
+    cards.forEach(function(c,i){
+      var lit=i===0?(c.getBoundingClientRect().top<vh*.7):links[i-1].p>=.97;
+      c.classList.toggle('lit',reduce||lit);
+    });
+  }
+  function req(){if(!raf)raf=requestAnimationFrame(update)}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  addEventListener('load',update);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(update);update();
 })();
 
 /* ═════════ Family gallery ═════════ */
