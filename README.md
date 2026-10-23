@@ -30,3 +30,8 @@ Tip: GitHub's web uploader accepts files up to 25 MB; larger files (e.g. the vid
 - **Map**: the `<iframe src="https://www.google.com/maps?q=...">` — change the `q=` place name (currently `Bhauwapar, Gorakhpur, Uttar Pradesh`) and the "Open in Google Maps" link.
 - **Gallery**: the `data=[ ... ]` list in the script (file name without `.webp`; `fit:'fill'` crops to the frame, `fit:'fit'` shows the whole photo; `pos` sets focus).
 - **Photos / music / video**: replace the file in `assets/` keeping the same name.
+
+## Intro, fireworks & Ganesh art (latest)
+- `assets/Updated-Intros.mp4` is the intro video (trimmed by 2 seconds). It fades smoothly into the site; on laptops/tablets the whole picture is shown uncropped with feathered edges.
+- `assets/om ganehya namah.webp` is the updated Om Ganeshaya Namah artwork (the original upload is kept as `assets/om-ganeshaya-namah-original.webp`).
+- The round arrow button at bottom-left (mirrors the music button) launches a silent fireworks show; tap again for an extra salvo. The same engine (search `var FW=` in `index.html`) runs on the closing portrait.
